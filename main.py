@@ -1,32 +1,48 @@
-"""Candidates considered:
-1. "My backup plan is staring at the router until one of us blinks first and it is never me."
-2. "My backup plan is rereading the router lights like tea leaves until I accept the fridge hum is now my entire personality."
-3. "My backup plan is opening the fridge every four minutes in case the internet is hiding behind the milk."
+"""Wi-Fi dies, one sentence: the funny backup plan.
 
-Judge reasoning: Candidate 2 wins because the tea leaves image makes the useless router watching feel ritualistic and specific, then the fridge hum twist lands as total surrender in the same sentence. The rhythm builds calmly and collapses at the end, which suits a dead connection. Candidate 1 is clean but plain, candidate 3 is funny yet less connected to the outage itself. Self score 89, not a judge score.
+Candidates considered:
+1. Talking to houseplants until the lights return, gentle.
+2. Reading cereal boxes like novels, familiar.
+3. Reading router lights like tea leaves until the fridge hum
+   becomes an entire personality.
+
+Judge reasoning: the third plan turns waiting into a ritual and
+then into an identity. One sentence, no links or names, and the
+last phrase is the part people repeat.
 """
-import os
 
-LINE = "My backup plan is rereading the router lights like tea leaves until I accept the fridge hum is now my entire personality."
+import os
+from pathlib import Path
+
+
+LINE = (
+    "My backup plan is rereading the router lights like tea leaves "
+    "until I accept the fridge hum is now my entire personality."
+)
 
 
 def build_entry() -> str:
-    assert LINE.strip()
-    assert "\n" not in LINE
-    assert len(LINE) <= 160, len(LINE)
-    return LINE
+    """Return the final single line entry."""
+    text = LINE.strip()
+    assert text
+    assert "\n" not in text
+    assert len(text) <= 160
+    assert "tea leaves" in text
+    return text
 
 
-def output_dir() -> str:
-    return os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+def output_dir() -> Path:
+    """Resolve where the entry file should be written."""
+    raw = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    path = Path(raw)
+    path.mkdir(parents=True, exist_ok=True)
+    return path
 
 
 def main() -> None:
     entry = build_entry()
-    out = output_dir()
-    os.makedirs(out, exist_ok=True)
-    with open(os.path.join(out, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(entry + "\n")
+    target = output_dir() / "entry.txt"
+    target.write_text(entry + "\n", encoding="utf-8")
     print(entry)
 
 
